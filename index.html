@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🔥 Fire Fighting Robot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #111;
+      color: white;
+    }
+
+    h1 {
+      color: orange;
+    }
+
+    .card {
+      background: #222;
+      padding: 15px;
+      margin: 10px;
+      border-radius: 10px;
+      display: inline-block;
+      width: 140px;
+    }
+
+    .value {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    button {
+      width: 100px;
+      height: 50px;
+      margin: 5px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      background: orange;
+      color: black;
+    }
+
+    button:hover {
+      background: red;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🔥 Fire Fighting Robot</h1>
+
+<!-- SENSOR DISPLAY -->
+<div class="card">
+  <div>🌡 Temperature</div>
+  <div class="value" id="temp">--</div>
+  <div>°C</div>
+</div>
+
+<div class="card">
+  <div>💧 Humidity</div>
+  <div class="value" id="hum">--</div>
+  <div>%</div>
+</div>
+
+<br><br>
+
+<!-- CONTROL BUTTONS -->
+<button onclick="send('forward')">Forward</button><br>
+
+<button onclick="send('left')">Left</button>
+<button onclick="send('stop')">Stop</button>
+<button onclick="send('right')">Right</button><br>
+
+<button onclick="send('backward')">Backward</button>
+
+<br><br>
+
+<button onclick="send('pumpOn')">Pump ON</button>
+<button onclick="send('pumpOff')">Pump OFF</button>
+
+<script>
+const baseURL = "http://ESP_IP/";
+
+// Send control command
+function send(cmd) {
+  fetch(baseURL + cmd);
+}
+
+// Fetch sensor data every 2 seconds
+setInterval(() => {
+  fetch(baseURL + "sensor")
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById("temp").innerText = data.temperature;
+      document.getElementById("hum").innerText = data.humidity;
+    })
+    .catch(error => console.log("Error:", error));
+}, 2000);
+
+</script>
+
+</body>
+</html>
